@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>我的个人主页</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">ChemMass</div>
+    <nav class="nav">
+      <a href="#hero">简介</a>
+      <a href="#single-calc">单个计算</a>
+      <a href="#batch-calc">批量计算</a>
+      <a href="#contact">说明</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="section hero">
+      <div class="hero-content">
+        <h1>化学式质量计算工具</h1>
+        <p>
+          输入化学式和电荷，精确计算带电单同位素质量、单同位素质荷比、平均带电质量和标称质量，
+          并支持批量读取 CSV / Excel 文件进行计算。
+        </p>
+        <div class="hero-actions">
+          <a href="#single-calc" class="btn primary">单个化学式计算</a>
+          <a href="#batch-calc" class="btn secondary">批量计算（CSV / XLSX）</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="single-calc" class="section">
+      <div class="section-inner">
+        <h2>单个化学式计算</h2>
+        <p>根据化学式和电荷，计算多种质量参数。支持括号，例如：C6H5(OH)3。</p>
+
+        <div class="contact-form">
+          <div class="form-row">
+            <label for="formula-input">化学式（formula）</label>
+            <input id="formula-input" type="text" placeholder="例如：C6H12O6、C27H46O 等" />
+          </div>
+          <div class="form-row">
+            <label for="charge-input">电荷数 z（可正可负，不能为 0）</label>
+            <input id="charge-input" type="number" value="1" step="1" />
+          </div>
+          <div class="form-row">
+            <label>
+              <input id="h-carrier" type="checkbox" checked />
+              使用 H 作为电荷载体（常见 [M+H]<sup>+</sup> / [M−H]<sup>−</sup> 模型）
+            </label>
+          </div>
+          <button id="single-calc-btn" class="btn primary" type="button">计算</button>
+
+          <p id="single-error" class="error-text"></p>
+
+          <div id="single-result" class="result-grid" aria-live="polite">
+            <div class="result-card">
+              <div class="result-label">带电单同位素质量</div>
+              <div class="result-value" id="res-monocharged">—</div>
+              <div class="result-unit">charged monoisotopic mass / Da</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">单同位素质荷比</div>
+              <div class="result-value" id="res-mz">—</div>
+              <div class="result-unit">monoisotopic m/z</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">平均带电质量</div>
+              <div class="result-value" id="res-avgcharged">—</div>
+              <div class="result-unit">charged average mass / Da</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">标称质量</div>
+              <div class="result-value" id="res-nominal">—</div>
+              <div class="result-unit">nominal mass</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="batch-calc" class="section section-alt">
+      <div class="section-inner">
+        <h2>批量计算（CSV / Excel）</h2>
+        <p>
+          上传包含 <code>formula</code> 列的 CSV 或 XLSX / XLS 文件，
+          按照统一设定的电荷数和 H 载流子选项，对每一行的化学式进行计算，并生成可下载的新文件。
+        </p>
+
+        <div class="contact-form">
+          <div class="form-row">
+            <label for="batch-file">上传文件（CSV / XLSX / XLS）</label>
+            <input id="batch-file" type="file" accept=".csv,.xlsx,.xls" />
+          </div>
+          <div class="form-row">
+            <label for="batch-charge">电荷数 z（应用于所有行）</label>
+            <input id="batch-charge" type="number" value="1" step="1" />
+          </div>
+          <div class="form-row">
+            <label>
+              <input id="batch-h-carrier" type="checkbox" checked />
+              使用 H 作为电荷载体（[M+zH]<sup>z+</sup> / [M−zH]<sup>z−</sup>）
+            </label>
+          </div>
+
+          <button id="batch-run" class="btn primary" type="button">开始计算并下载</button>
+          <p id="batch-status" class="status-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-inner">
+        <h2>说明与注意事项</h2>
+        <p>
+          本工具使用常见元素的单同位素质量和平均原子量进行近似计算，仅用于科研与教学参考。
+          批量计算时请确保文件中存在名为 <code>formula</code> 的列，化学式使用标准写法并支持括号。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 我的个人主页</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
